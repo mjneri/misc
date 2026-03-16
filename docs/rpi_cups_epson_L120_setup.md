@@ -11,7 +11,7 @@ sudo systemctl restart cups
 ```
 
 Then in the CUPS Web page, I just needed to select Gutenprint as the option.
-![alt text](cups_l120.png)
+![alt text](images/cups_l120.png)
 
 Previously, I was using "Epson Inkjet Printer Driver (ESC/P-R) for Linux" which did not work with my printer and it was just resulting in garbage text on the paper (I guess something to do with the rendering(?))
 
