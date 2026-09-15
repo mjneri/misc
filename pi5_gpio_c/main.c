@@ -14,7 +14,7 @@
 
 int main(void)
 {
-	int value = 1;
+	int value = 0;
 	int offset;
 
     printf("Hook a Logic analyzer on GPIO25 and watch it toggle!\r\n");
@@ -27,9 +27,10 @@ int main(void)
 	// 	fprintf(stderr, "invalid offset: %s\n", argv[2]);
 	// 	exit(EXIT_FAILURE);
 	// }
-	for (;;) {
+	for (int i = 0; i < 2; i++)
+    {
 		// gpiod_ctxless_set_value(argv[1], offset, value, 0, argv[0], (void (*)(void *))usleep, (void *)500000);
-        gpiod_ctxless_set_value("0", 25, value, 0, "test", (void (*)(void *))usleep, (void *)500000);
+        gpiod_ctxless_set_value("0", 25, value, 0, "test", (void (*)(void *))usleep, (void *)1000000);
 		value = 1 - value;
 	}
 	return EXIT_SUCCESS;
