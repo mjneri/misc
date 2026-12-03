@@ -12,7 +12,7 @@
 - [ ] [Password-less SSH](#password-less-ssh)
 - [ ] [`eth0` static IP](#static-ip-setup-on-eth0)
 - [ ] `wlan0` --> configure to connect to known WiFi access points using `nmtui`
-- [ ] `xrdp` setup
+- [ ] [`xrdp` setup](#rpi-xrdp)
 - [ ] `packETH` setup
 - [ ] Wireshark setup (including sudo-less packet capture on `eth0`)
 - [ ] Setup PTP Track Hound
