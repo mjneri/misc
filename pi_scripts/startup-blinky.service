@@ -1,0 +1,12 @@
+[Unit]
+Description=startup-blinky Service
+After=multi-user.target
+
+[Service]
+Type=idle
+User=cm4
+ExecStart=/home/cm4/blinky.sh
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
