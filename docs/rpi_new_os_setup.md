@@ -81,7 +81,40 @@ Then, reboot again.
 
 
 ## Wireshark setup on Pi 5
-TBD
+Start by installing Wireshark: `sudo apt-get update && sudo apt-get install wireshark -y`
+
+When prompted on whether non-superusers should be able to capture packets, select 'Yes'.<br>
+![alt text](images/rpi_new_os_setup_img2.png)
+
+Then, add the user account to the wireshark group so we can launch it without sudo. `sudo usermod -aG wireshark $USER`
+
+Then, reboot the Pi, and connect to it via RDP once done.
+Wireshark should show eth0 even without being launched with sudo.<br>
+![alt text](images/rpi_new_os_setup_img3.png)
+
+
+## Using packETH on RPi 5
+First install the dependencies and download the repo:
+```
+git clone https://github.com/jemcek/packeth
+sudo apt-get install -y autoconf automake libgtk-3-dev pkg-config
+```
+
+Then, run the install steps:
+```
+cd packeth
+./autogen.sh
+./configure
+make
+make install
+```
+
+Lastly, add the following to ~/.bashrc:
+```
+xhost si:localuser:root
+```
+This allows us to launch packETH in RDP with `sudo`, which it needs to be able to send packets.<br>
+![alt text](images/rpi_new_os_setup_img4.png)
 
 
 ## RPi 5 PTP Track Hound
@@ -89,5 +122,4 @@ TBD
 
 
 
-## Using packETH on RPi 5
-TBD
+
